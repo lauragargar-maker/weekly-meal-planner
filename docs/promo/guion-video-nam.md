@@ -2,7 +2,10 @@
 
 **Guion v1 · 4 nov 2026 · aprobado: vertical y horizontal, 55 s, música y textos (la voz en off se grabará después con ElevenLabs), gratis, URL plan-semanal-comidas.vercel.app.** Producido con las herramientas de `promo/` (ver `promo/README.md`).
 
-**Vídeos:** `docs/promo/nam-video-vertical.mp4` (1080×1920) y `docs/promo/nam-video-horizontal.mp4` (1920×1080). La música sola está en `docs/promo/nam-musica.m4a`, para mezclarla bajo la voz.
+**Vídeos con locución:** `docs/promo/nam-video-vertical-voz.mp4` (1080×1920) y `docs/promo/nam-video-horizontal-voz.mp4` (1920×1080).
+**Sin locución, solo música:** `docs/promo/nam-video-vertical.mp4` y `docs/promo/nam-video-horizontal.mp4`. La música sola está en `docs/promo/nam-musica.m4a` y la voz sola en `docs/promo/nam-locucion.m4a`.
+
+**Locución (21 nov 2026):** ElevenLabs, voz *Cristina – Premium Spanish Female* (español de España), modelo multilingüe v2, cuenta Creator. Las frases y sus tiempos están en `promo/video/nam-voz.json` y se generan con `promo/record/voz.py`. La música baja sola mientras se habla, y la mezcla está a -14 LUFS.
 
 > **Cambios respecto al guion inicial, al grabar la app real:**
 > - **Escena 4:** la semana siguiente no se genera con un botón: se crea sola al abrirla. Se enseña eso (toque en «›» y aparece la semana completa), con el texto *«Cada semana, el menú se hace solo»*.
@@ -47,36 +50,36 @@
 ### 1 · El problema (0–5 s)
 - **Imagen:** fondo crema de la marca. Bocadillos de chat que entran rápido, uno encima de otro: *«¿Qué hay de comer?»*, *«¿Otra vez pasta?»*, *«¿Y para cenar?»*. Al tercero tiemblan y se borran de golpe.
 - **Texto:** *«¿Qué comemos hoy?»* → *«Todos los días, la misma pregunta.»*
-- **Voz:** «¿Qué comemos hoy? La pregunta de todos los días.»
+- **Voz** (1 s): «¿Qué comemos hoy? La pregunta de cada día.»
 
 ### 2 · La promesa (5–9 s)
 - **Imagen:** entra el móvil con la pantalla **Semana**: la tarjeta de hoy destacada y los días con comida y cena. Scroll suave por la semana.
 - **Texto:** **¡Ñam!** · *«Tu semana de comidas, decidida en un minuto.»*
-- **Voz:** «Con Ñam, la semana entera queda decidida en un minuto.»
+- **Voz** (5.5 s): «Con Ñam, la semana queda decidida en un minuto.»
 
 ### 3 · Vuestras reglas (9–18 s)
 - **Imagen 1 (9–13 s):** onboarding, **paso 1**: se toca *«Primero y segundo»* en la comida y *«Un plato»* en la cena.
 - **Imagen 2 (13–18 s):** **paso 2**: el stepper de *«Pescado al menos…»* sube a 2, *«Legumbre al menos…»* a 2, y en *«En la cena, nada de…»* se marca el chip *pasta*.
 - **Texto:** *«Dile cómo coméis en casa»* · *Primero y segundo, un plato en la cena…* → *«Más pescado, más legumbre…»* · *y lo que no queréis por la noche*
-- **Voz:** «Le cuentas cómo coméis en casa: cuánto pescado, cuánta legumbre, qué no queréis por la noche.»
+- **Voz** (9.3 s): «Le cuentas cómo coméis en casa: cuánto pescado, cuánta legumbre y qué no queréis por la noche.»
 
 ### 4 · La semana, generada (18–25 s)
 - **Imagen 1 (18–20 s):** en la semana actual se toca **«›»** para ver la próxima semana, que todavía no tenía menú.
 - **Imagen 2 (20–25 s):** la semana completa aparece sola. Zoom a los primeros días para que se lean los platos.
 - **Texto:** *«Cada semana, el menú se hace solo»* → *«7 días de comidas y cenas»* · *variados, equilibrados y con vuestras reglas*
-- **Voz:** «Y cada semana, el menú se hace solo: siete días de comidas y cenas, variados y con tus reglas.»
+- **Voz** (18.2 s): «Y cada semana, el menú se hace solo: siete días variados y con vuestras reglas.»
 
 ### 5 · Cambiar es tocar el día (25–32 s)
 - **Imagen 1 (25–29 s):** toque en el **jueves** → se abre el editor del día → toque en el segundo de la cena → se elige otro plato en el selector.
 - **Imagen 2 (29–32 s):** **«⇄ Intercambiar con otro día»** → se elige el viernes y los dos días se cambian.
 - **Texto:** *«¿Hoy no apetece?»* · *Toca el día y cámbialo* → *«O pásalo a otro día»*
-- **Voz:** «¿Hoy no apetece? Toca el día y cámbialo, o pásalo a otro día.»
+- **Voz** (25.2 s): «¿Hoy no apetece? Toca el día y cámbialo… o pásalo a otro día.»
 
 ### 6 · Vuestros platos (32–38 s)
 - **Imagen 1 (32–35 s):** pantalla **Nuestros platos**: scroll por el catálogo y se toca el filtro *«Únicos»*.
 - **Imagen 2 (35–38 s):** se abre la ficha de *Tortilla de la abuela* (plato propio), con sus ingredientes y el enlace a la receta.
 - **Texto:** *«Más de 60 platos de los de casa»* · *para empezar desde el primer día* → *«Y los vuestros, con su receta»*
-- **Voz:** «Empiezas con decenas de platos de toda la vida y añades los vuestros, con su receta.»
+- **Voz** (32.1 s): «Empiezas con más de sesenta platos de casa y añades los vuestros, con su receta.»
 
 > El catálogo sugerido tiene 65 platos, así que «más de 60» es cierto.
 
@@ -84,18 +87,18 @@
 - **Imagen 1 (38–41 s):** botón 🛒 **Lista de la compra** → selector de días ya marcado → **«Generar lista»**.
 - **Imagen 2 (41–45 s):** la lista **agrupada por secciones del súper**, con el plato de origen bajo cada artículo; se marcan dos artículos.
 - **Texto:** *«La lista de la compra se hace sola»* → *«Ordenada por pasillos del súper»* · *y con el plato del que sale cada cosa*
-- **Voz:** «Y la lista de la compra se hace sola, ordenada por pasillos.»
+- **Voz** (38.2 s): «Y la lista de la compra se hace sola, ordenada por pasillos del súper.»
 
 ### 8 · Toda la casa a una (45–51 s)
 - **Imagen 1 (45–48 s):** pantalla **Familia**: el código de la casa grande, toque en **Compartir**.
 - **Imagen 2 (48–51 s):** dos móviles del mismo hogar lado a lado: en uno se tacha *Tomates* en la lista y en el otro se tacha a la vez.
 - **Texto:** *«Comparte el código con tu familia»* → *«Todos con el mismo menú y la misma lista»*
-- **Voz:** «Comparte el código de tu casa y todos veréis el mismo menú y la misma lista.»
+- **Voz** (45.2 s): «Comparte el código de tu casa, y todos veréis el mismo menú y la misma lista.»
 
 ### 9 · Cierre (51–55 s)
 - **Imagen:** logo de ¡Ñam! y el móvil con la semana completa.
 - **Texto:** *«¡Ñam! · Deja de pensar qué comer. Empieza a disfrutarlo.»* · botón *«Pruébalo gratis»* · *plan-semanal-comidas.vercel.app* · *«Entra con tu correo, sin contraseñas»*
-- **Voz:** «Ñam. Deja de pensar qué comer y empieza a disfrutarlo. Entra gratis con tu correo.»
+- **Voz** (51.6 s): «Deja de pensar qué comer. Prueba Ñam, gratis.»
 
 ---
 

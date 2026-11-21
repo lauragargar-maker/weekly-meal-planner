@@ -143,7 +143,8 @@ graph = (
     f"[0:a]volume={args.music_gain}[m];"
     "[1:a]asplit=2[key][vo];"
     "[m][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[duck];"
-    "[duck][vo]amix=inputs=2:normalize=0,alimiter=limit=0.89[out]"
+    # -14 LUFS, the loudness social networks and YouTube play at.
+    "[duck][vo]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[out]"
 )
 subprocess.run(
     ["ffmpeg", "-y", "-loglevel", "error", "-i", str(args.music), "-i", str(voice_wav),

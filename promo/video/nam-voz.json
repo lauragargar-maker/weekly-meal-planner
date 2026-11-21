@@ -1,10 +1,10 @@
 {
-  "voice_id": "",
+  "voice_id": "1CeqBeXMOqCleeQjfYfO",
   "model_id": "eleven_multilingual_v2",
   "language_code": "es",
   "voice_settings": { "stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": true, "speed": 1.0 },
   "lines": [
-    { "id": "01-problema", "start": 0.4, "end": 5.0, "text": "¿Qué comemos hoy? La pregunta de cada día." },
+    { "id": "01-problema", "start": 1.0, "end": 5.0, "text": "¿Qué comemos hoy? La pregunta de cada día." },
     { "id": "02-promesa", "start": 5.5, "end": 9.0, "text": "Con Ñam, la semana queda decidida en un minuto." },
     { "id": "03-reglas", "start": 9.3, "end": 17.8, "text": "Le cuentas cómo coméis en casa: cuánto pescado, cuánta legumbre y qué no queréis por la noche." },
     { "id": "04-semana", "start": 18.2, "end": 24.8, "text": "Y cada semana, el menú se hace solo: siete días variados y con vuestras reglas." },
