@@ -19,7 +19,7 @@ const member = params.get('user') === 'pablo' ? MEMBERS.pablo : MEMBERS.ana
 
 // The recording reads what "Compartir" would hand the phone's share sheet.
 const handOff = (type: string, text: string) => {
-  ;(window as unknown as { __namShared?: { type: string; text: string } }).__namShared = { type, text }
+  (window as unknown as { __namShared?: { type: string; text: string } }).__namShared = { type, text }
   window.parent.postMessage({ type, text }, '*')
 }
 navigator.share = async (data?: ShareData) => handOff('nam-share', data?.text ?? '')
