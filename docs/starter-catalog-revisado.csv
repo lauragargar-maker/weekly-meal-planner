@@ -1,0 +1,65 @@
+Plato,Tipo,Momento,Día,Ingredientes ANTES,Ingredientes AHORA,¿Cambia?
+Gazpacho,Primero,Comida,Cualquier día,Verdura,Verdura,
+Crema de calabacín,Primero,Comida y cena,Cualquier día,Verdura,Verdura,
+Ensalada mixta,Primero,Comida y cena,Cualquier día,Verdura,Verdura,
+Sopa de fideos,Primero,Comida y cena,Cualquier día,Pasta,Pasta,
+Judías verdes con patata,Primero,Comida,Cualquier día,Verdura,Verdura · Patata,SÍ
+Ensaladilla rusa,Primero,Comida,Cualquier día,Verdura,Verdura · Patata,SÍ
+Crema de verduras,Primero,Comida y cena,Cualquier día,Verdura,Verdura,
+Puré de calabaza,Primero,Comida y cena,Cualquier día,Verdura,Verdura,
+Ensalada de tomate y mozarella,Primero,Comida y cena,Cualquier día,Verdura,Verdura,
+Merluza a la romana,Segundo,Comida y cena,Cualquier día,Pescado,Pescado,Cambiado
+Salmón a la plancha,Segundo,Comida y cena,Cualquier día,Pescado,Pescado,
+Bacalao con tomate,Segundo,Comida y cena,Cualquier día,Pescado,Pescado,
+Lubina a la espalda,Segundo,Cena,Cualquier día,Pescado,Pescado,
+Sardinas a la plancha,Segundo,Cena,Cualquier día,Pescado,Pescado,
+Sepia con ajo y perejil,Segundo,Comida y cena,Cualquier día,Pescado,Pescado,
+Pollo asado,Segundo,Comida y cena,Cualquier día,Carne,Carne,
+Filete de ternera,Segundo,Comida y cena,Cualquier día,Carne,Carne,
+Albóndigas en salsa,Segundo,Comida,Cualquier día,Carne,Carne,
+Lomo a la plancha,Segundo,Comida y cena,Cualquier día,Carne,Carne,
+Pechuga de pavo,Segundo,Comida y cena,Cualquier día,Carne,Carne,
+Hamburguesa casera,Segundo,Cena,Cualquier día,Carne,Carne,
+Estofado de ternera,Segundo,Comida,Cualquier día,Carne,Verdura · Carne · Patata,SÍ
+Tortilla de patatas,Segundo,Comida y cena,Cualquier día,Huevo,Huevo · Patata,SÍ
+Tortilla francesa,Segundo,Cena,Cualquier día,Huevo,Huevo,
+Huevos rellenos,Segundo,Cena,Cualquier día,Huevo,Huevo,
+Revuelto de champiñones,Segundo,Cena,Cualquier día,Huevo,Verdura · Huevo,SÍ
+Verduras a la plancha,Segundo,Cena,Cualquier día,Verdura,Verdura,
+Coliflor gratinada,Segundo,Cena,Cualquier día,Verdura,Verdura,
+Macarrones con tomate,Segundo,Comida,Cualquier día,Pasta,Pasta,
+Espaguetis a la carbonara,Segundo,Comida,Cualquier día,Pasta,Pasta,SÍ
+Arroz a la cubana,Segundo,Comida,Cualquier día,Pasta,Arroz · Huevo,SÍ
+Paella mixta,Plato único,Comida,Fin de semana,Pasta,Carne · Arroz,SÍ
+Fideuá,Plato único,Comida,Fin de semana,Pasta,Pescado · Pasta,SÍ
+Lentejas con verduras,Plato único,Comida,Cualquier día,Legumbre,Verdura · Legumbre,SÍ
+Cocido,Plato único,Comida,Cualquier día,Legumbre,Carne · Legumbre,SÍ
+Fabada asturiana,Plato único,Comida,Fin de semana,Legumbre,Carne · Legumbre,SÍ
+Garbanzos con espinacas,Plato único,Comida,Cualquier día,Legumbre,Verdura · Legumbre,SÍ
+Judías pintas con arroz,Plato único,Comida,Cualquier día,Legumbre,Arroz · Legumbre,SÍ
+Arroz con pollo,Plato único,Comida,Cualquier día,Carne,Carne · Arroz,SÍ
+Lasaña de carne,Plato único,Comida,Cualquier día,Pasta,Carne · Pasta,SÍ
+Ensalada de pasta,Plato único,Comida,Cualquier día,Pasta,Verdura · Pasta,SÍ
+Guiso de patatas con costillas,Plato único,Comida,Cualquier día,Carne,Carne · Patata,SÍ
+Alitas al horno / Airfrier,Segundo,Comida y cena,Cualquier día,,Carne,Nuevo
+Bonito con tomate,Segundo,Comida y cena,Cualquier día,,Pescado,Nuevo
+Boquerones fritos,Segundo,Cena,Fin de semana,,Pescado,Nuevo
+Brócoli con mayonesa,Primero,Comida y cena,Cualquier día,,Verdura,Nuevo
+Chuletas de cordero,Segundo,Comida,Cualquier día,,Carne,Nuevo
+Chuleta de cerdo plancha,Segundo,Comida,Cualquier día,,Carne,Nuevo
+Crema fría de melón con jamón,Primero,Comida,Fin de semana,,Verdura,Nuevo
+Croquetas de jamón,Segundo,Cena,Cualquier día,,Carne,Nuevo
+Dorada al horno,Segundo,Cena,Fin de semana,,Pescado,Nuevo
+Espinacas con bechamel,Primero,Comida,Cualquier día,,Verdura,Nuevo
+Ensalada de espinacas,Primero,Comida y cena,Cualquier día,,Verdura,Nuevo
+Salmorejo,Primero,Comida y cena,Cualquier día,,Verdura,Nuevo
+Huevos fritos con bacon,Segundo,Cena,Cualquier día,,Huevo · Carne,Nuevo
+Macarrones con chorizo,Plato único,Comida,Cualquier día,,Pasta · Carne,Nuevo
+Pizza casera,Plato único,Cena,Fin de semana,,Pasta · Carne,Nuevo
+Pollo empanado,Segundo,Comida y cena,Cualquier día,,Carne,Nuevo
+Sandwich mixto,Segundo,Cena,Cualquier día,,Carne,Nuevo
+Solomillo Wellington,Segundo,Comida,Fin de semana,,Carne,Nuevo
+Espaguettis boloñesa,Plato único,Comida,Cualquier día,,Carne · Pasta,Nuevo
+Tortilla de calabacín,Segundo,Cena,Cualquier día,,Huevo · Verdura · Patata,Nuevo
+Guisantes con jamón,Primero,Comida y cena,Cualquier día,,Verdura,Nuevo
+Huevos rellenos de atún,Segundo,Comida y cena,Cualquier día,,Huevo · Pescado,Nuevo

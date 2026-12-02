@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2e9e6b"/><text x="50" y="62" font-family="'Baloo 2',sans-serif" font-size="34" font-weight="800" fill="#f5b52e" text-anchor="middle" transform="rotate(-3 50 50)">¡Ñam!</text></svg>
+</template>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&amp;family=Baloo+2:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body { margin:0; background:#d8d3cb; font-family:'Nunito Sans',sans-serif; }
+* { box-sizing:border-box; }
+a { color:#2e9e6b; } a:hover { color:#e2432c; }
+.scb::-webkit-scrollbar { width:0; }
+.scb { scrollbar-width:none; }
+</style>
+</helmet>
+
+<div style="min-height:100vh; display:flex; flex-direction:column; align-items:center; gap:14px; padding:26px 16px 44px; font-family:'Baloo 2',sans-serif;">
+
+  <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center;">
+    <span style="font-size:22px; font-weight:800; color:#e2432c; transform:rotate(-2deg);">¡Ñam!</span>
+    <span style="font-size:13px; font-weight:700; color:#6f675b;">prototipo clicable · pulsa los botones</span>
+    <span style="width:1px; height:20px; background:#bdb6ab;"></span>
+    <span style="font-size:12px; font-weight:800; color:#8a8378;">VER COMO</span>
+    <div style="display:flex; background:#efe9e0; border-radius:999px; padding:3px;">
+      <span onClick="{{ setAdmin }}" style="{{ roleAdminStyle }}">Admin</span>
+      <span onClick="{{ setMember }}" style="{{ roleMemberStyle }}">Miembro</span>
+    </div>
+    <span onClick="{{ reset }}" style="cursor:pointer; background:#26211c; color:#fff8ec; font-size:12px; font-weight:800; border-radius:999px; padding:7px 14px;">↻ Reiniciar</span>
+  </div>
+
+  <div style="position:relative; width:390px; height:812px; background:#fff8ec; border:8px solid #26211c; border-radius:44px; overflow:hidden; box-shadow:0 30px 70px rgba(40,30,20,0.28); display:flex; flex-direction:column; color:#26211c;">
+
+    <div style="flex:none; display:flex; justify-content:space-between; padding:14px 28px 8px; font-size:13px; font-weight:700; background:{{ bodyBg }}; color:{{ statusColor }};"><span>9:41</span><span>●●●</span></div>
+
+    <div class="scb" style="flex:1; overflow-y:auto; background:{{ bodyBg }};">
+
+      <!-- ============ LOGIN ============ -->
+      <sc-if value="{{ sLogin }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:40px 28px 40px; color:#fff;">
+        <div style="font-size:54px; font-weight:800; transform:rotate(-3deg); color:#f5b52e; text-shadow:4px 4px 0 rgba(38,33,28,0.22);">¡Ñam!</div>
+        <div style="margin-top:12px; font-size:19px; font-weight:700; color:#d8f0e3; line-height:1.35;">Qué come tu familia esta semana, sin pensarlo cada día.</div>
+        <div style="margin-top:44px; font-size:13px; font-weight:800; color:#d8f0e3;">TU CORREO</div>
+        <input value="{{ email }}" onInput="{{ onEmail }}" placeholder="tu@correo.com" style="margin-top:8px; width:100%; border:none; background:#fff; border-radius:999px; padding:15px 20px; font-size:16px; font-weight:700; font-family:'Nunito Sans',sans-serif; color:#26211c; outline:none;">
+        <div onClick="{{ sendMagic }}" style="margin-top:12px; background:#26211c; border-radius:999px; padding:16px; text-align:center; font-weight:800; font-size:17px; color:#fff8ec; cursor:pointer;">Enviarme el enlace mágico ✨</div>
+        <div style="margin-top:16px; text-align:center; font-size:14px; font-weight:700; color:#d8f0e3;">Sin contraseñas. Te llega un enlace y entras con un toque.</div>
+        <div onClick="{{ joinCode }}" style="margin-top:38px; border-top:2px solid rgba(255,255,255,0.25); padding-top:18px; text-align:center; font-size:15px; font-weight:800; cursor:pointer;">¿Te han invitado? <span style="text-decoration:underline;">Únete con el código</span></div>
+      </div>
+      </sc-if>
+
+      <!-- ============ MAGIC LINK SENT ============ -->
+      <sc-if value="{{ sMagic }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:64px 32px 40px; text-align:center;">
+        <div style="width:96px; height:96px; margin:0 auto; border-radius:50%; background:#f5b52e; display:flex; align-items:center; justify-content:center; font-size:44px; box-shadow:6px 6px 0 #f0e2c8;">✉</div>
+        <div style="margin-top:26px; font-weight:800; font-size:26px; line-height:1.2;">¡Revisa tu correo!</div>
+        <div style="margin-top:12px; font-size:16px; font-weight:700; color:#6f675b; line-height:1.45; font-family:'Nunito Sans',sans-serif;">Hemos enviado tu enlace mágico a<br><span style="color:#26211c; font-weight:800;">{{ email }}</span></div>
+        <div onClick="{{ openLink }}" style="margin-top:34px; background:#2e9e6b; color:#fff; border-radius:999px; padding:15px 22px; font-weight:800; font-size:16px; cursor:pointer;">Abrir el enlace mágico →</div>
+        <div style="margin-top:12px; font-size:12px; font-weight:700; color:#a1988b;">(simulado para la prueba)</div>
+        <div style="margin-top:26px; display:inline-block; background:#fff; border:2px solid #eadfcd; border-radius:999px; padding:11px 24px; font-weight:800; font-size:14px; color:#6f675b;">Reenviar en 0:42</div>
+      </div>
+      </sc-if>
+
+      <!-- ============ EMAIL CONFIRMED ============ -->
+      <sc-if value="{{ sConfirmed }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:80px 32px 40px; text-align:center; color:#fff;">
+        <div style="width:104px; height:104px; margin:0 auto; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; font-size:52px; color:#2e9e6b; box-shadow:6px 6px 0 rgba(38,33,28,0.2);">✓</div>
+        <div style="margin-top:28px; font-weight:800; font-size:30px; line-height:1.15;">¡Correo confirmado!</div>
+        <div style="margin-top:12px; font-size:17px; font-weight:700; color:#d8f0e3; line-height:1.4;">Ya eres parte de ¡Ñam!<br>Vamos a montar vuestra cocina.</div>
+        <div onClick="{{ goOnb1 }}" style="margin-top:36px; background:#26211c; color:#fff8ec; border-radius:999px; padding:16px; font-weight:800; font-size:17px; cursor:pointer;">Crear nuestro plan de comidas →</div>
+      </div>
+      </sc-if>
+
+      <!-- ============ ONBOARDING 1 ============ -->
+      <sc-if value="{{ sOnb1 }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:20px 28px 36px;">
+        <div style="display:flex; gap:6px;"><span style="flex:1; height:6px; border-radius:3px; background:#e2432c;"></span><span style="flex:1; height:6px; border-radius:3px; background:#eadfcd;"></span><span style="flex:1; height:6px; border-radius:3px; background:#eadfcd;"></span></div>
+        <div style="margin-top:30px; font-size:13px; font-weight:800; color:#e2432c;">PASO 1 DE 3</div>
+        <div style="margin-top:8px; font-weight:800; font-size:30px; line-height:1.15;">¿Cómo llamamos a vuestra familia?</div>
+        <div style="margin-top:10px; font-size:15px; font-weight:700; color:#6f675b; font-family:'Nunito Sans',sans-serif;">Así la reconocerá todos los miembros.</div>
+        <input value="{{ house }}" onInput="{{ onHouse }}" style="margin-top:24px; width:100%; border:3px solid #26211c; border-radius:20px; padding:15px 20px; font-size:20px; font-weight:800; box-shadow:5px 5px 0 #f0e2c8; font-family:'Baloo 2',sans-serif; color:#26211c; outline:none;">
+        <div style="margin-top:22px; font-size:14px; font-weight:800; color:#a1988b;">LA SEMANA EMPIEZA EN…</div>
+        <div style="margin-top:8px; display:flex; gap:8px;">
+          <sc-for list="{{ weekStartOpts }}" as="o" hint-placeholder-count="3"><span onClick="{{ o.onTap }}" style="{{ o.style }}">{{ o.label }}</span></sc-for>
+        </div>
+        <div style="margin-top:10px; font-size:13px; font-weight:700; color:#a1988b;">Podrás cambiarlo más adelante en Familia.</div>
+        <div onClick="{{ goOnb2 }}" style="margin-top:32px; background:#2e9e6b; color:#fff; border-radius:999px; padding:15px; text-align:center; font-weight:800; font-size:17px; cursor:pointer;">Seguir →</div>
+      </div>
+      </sc-if>
+
+      <!-- ============ ONBOARDING 2 ============ -->
+      <sc-if value="{{ sOnb2 }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:20px 28px 36px;">
+        <div style="display:flex; gap:6px;"><span style="flex:1; height:6px; border-radius:3px; background:#e2432c;"></span><span style="flex:1; height:6px; border-radius:3px; background:#e2432c;"></span><span style="flex:1; height:6px; border-radius:3px; background:#eadfcd;"></span></div>
+        <div style="margin-top:24px; font-size:13px; font-weight:800; color:#e2432c;">PASO 2 DE 3</div>
+        <div style="margin-top:8px; font-weight:800; font-size:26px; line-height:1.15;">¿Con qué platos empezamos?</div>
+        <div onClick="{{ pickReco }}" style="margin-top:18px; background:#fff; border:3px solid #26211c; border-radius:22px; padding:18px; box-shadow:5px 5px 0 #f0e2c8; position:relative; cursor:pointer;">
+          <div style="position:absolute; top:-12px; right:14px; background:#f5b52e; padding:3px 12px; border-radius:999px; font-weight:800; font-size:12px; transform:rotate(4deg);">RECOMENDADO</div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span style="width:22px; height:22px; flex:none; border-radius:50%; border:7px solid #2e9e6b; box-sizing:border-box;"></span>
+            <div style="font-weight:800; font-size:17px;">Usar los platos de siempre</div>
+          </div>
+          <div style="margin-top:8px; font-size:14px; font-weight:700; color:#6f675b; line-height:1.4; font-family:'Nunito Sans',sans-serif;">Un catálogo listo con platos sencillos y típicos de una familia española: lentejas, tortilla, salmorejo, macarrones…</div>
+          <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; font-size:12px; font-weight:800;">
+            <span style="background:#fff8ec; border:2px solid #eadfcd; border-radius:999px; padding:4px 12px; color:#6f675b;">Lentejas</span>
+            <span style="background:#fff8ec; border:2px solid #eadfcd; border-radius:999px; padding:4px 12px; color:#6f675b;">Tortilla francesa</span>
+            <span style="background:#fff8ec; border:2px solid #eadfcd; border-radius:999px; padding:4px 12px; color:#6f675b;">Salmorejo</span>
+            <span style="background:#fff8ec; border:2px solid #eadfcd; border-radius:999px; padding:4px 12px; color:#6f675b;">+ 27 más</span>
+          </div>
+        </div>
+        <div onClick="{{ goOnb2m }}" style="margin-top:12px; background:#fff; border:2px solid #eadfcd; border-radius:22px; padding:16px 18px; display:flex; gap:10px; align-items:center; cursor:pointer;">
+          <span style="width:22px; height:22px; flex:none; border-radius:50%; border:2px solid #c9c0ae; box-sizing:border-box;"></span>
+          <div><div style="font-weight:800; font-size:16px; color:#6f675b;">Prefiero elegirlos yo</div><div style="font-size:13px; font-weight:700; color:#a1988b; font-family:'Nunito Sans',sans-serif;">Elige de la lista o añade los tuyos (mínimo 20).</div></div>
+        </div>
+        <div onClick="{{ finishOnb }}" style="margin-top:24px; background:#2e9e6b; color:#fff; border-radius:999px; padding:15px; text-align:center; font-weight:800; font-size:17px; cursor:pointer;">¡OK, seguir! →</div>
+      </div>
+      </sc-if>
+
+      <!-- ============ ONBOARDING 2 MANUAL ============ -->
+      <sc-if value="{{ sOnb2m }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:20px 28px 36px;">
+        <div style="display:flex; gap:6px;"><span style="flex:1; height:6px; border-radius:3px; background:#e2432c;"></span><span style="flex:1; height:6px; border-radius:3px; background:#e2432c;"></span><span style="flex:1; height:6px; border-radius:3px; background:#eadfcd;"></span></div>
+        <div style="margin-top:24px; font-size:13px; font-weight:800; color:#e2432c;">PASO 2 DE 3 · ELEGIRLOS YO</div>
+        <div style="margin-top:8px; font-weight:800; font-size:24px; line-height:1.15;">Marca lo que se come en vuestra casa</div>
+        <div style="margin-top:8px; font-size:14px; font-weight:700; color:#6f675b; font-family:'Nunito Sans',sans-serif;">Necesitamos al menos 20 platos para montar buenas semanas.</div>
+        <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:8px;">
+          <sc-for list="{{ onbItems }}" as="o" hint-placeholder-count="12"><span onClick="{{ o.onTap }}" style="{{ o.style }}">{{ o.label }}</span></sc-for>
+        </div>
+        <div style="margin-top:16px; background:#fff; border:2px solid #eadfcd; border-radius:999px; padding:9px 16px; font-size:13px; font-weight:800; color:#6f675b; text-align:center;">{{ onbCount }} de 20 mínimos elegidos</div>
+        <div onClick="{{ finishOnbManual }}" style="margin-top:14px; border-radius:999px; padding:15px; text-align:center; font-weight:800; font-size:17px; cursor:pointer; {{ onbBtnStyle }}">Seguir →</div>
+        <div onClick="{{ goOnb2 }}" style="margin-top:14px; text-align:center; font-size:14px; font-weight:800; color:#2e9e6b; text-decoration:underline; cursor:pointer;">← Mejor usar los platos de siempre</div>
+      </div>
+      </sc-if>
+
+      <!-- ============ ONBOARDING 3 · REGLAS ============ -->
+      <sc-if value="{{ sOnb3 }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:20px 28px 36px;">
+        <div style="display:flex; gap:6px;"><span style="flex:1; height:6px; border-radius:3px; background:#e2432c;"></span><span style="flex:1; height:6px; border-radius:3px; background:#e2432c;"></span><span style="flex:1; height:6px; border-radius:3px; background:#e2432c;"></span></div>
+        <div style="margin-top:24px; font-size:13px; font-weight:800; color:#e2432c;">PASO 3 DE 3</div>
+        <div style="margin-top:8px; font-weight:800; font-size:26px; line-height:1.15;">Reglas para menús sanos y variados</div>
+        <div style="margin-top:8px; font-size:14px; font-weight:700; color:#6f675b; font-family:'Nunito Sans',sans-serif;">Con estas reglas montamos semanas equilibradas. Te recomendamos dejarlas todas activadas.</div>
+        <div style="margin-top:18px; display:flex; flex-direction:column; gap:10px;">
+          <sc-for list="{{ ruleItems }}" as="r" hint-placeholder-count="5">
+            <div style="{{ r.rowStyle }}">
+              <span onClick="{{ r.onToggle }}" style="{{ r.boxStyle }}">{{ r.check }}</span>
+              <div style="flex:1;" onClick="{{ r.onToggle }}"><span style="font-weight:800; font-size:15px;">{{ r.label }}</span><span style="font-weight:700; font-size:15px; color:#6f675b;">{{ r.suffix }}</span></div>
+              <sc-if value="{{ r.hasNum }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex; align-items:center; gap:8px; background:#fff8ec; border:2px solid #eadfcd; border-radius:999px; padding:4px 6px;">
+                  <span onClick="{{ r.onMinus }}" style="width:24px; height:24px; border-radius:50%; background:#26211c; color:#fff8ec; display:flex; align-items:center; justify-content:center; font-weight:800; cursor:pointer;">−</span>
+                  <span style="font-weight:800; font-size:16px; min-width:16px; text-align:center;">{{ r.n }}</span>
+                  <span onClick="{{ r.onPlus }}" style="width:24px; height:24px; border-radius:50%; background:#26211c; color:#fff8ec; display:flex; align-items:center; justify-content:center; font-weight:800; cursor:pointer;">+</span>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div onClick="{{ finishRules }}" style="margin-top:22px; background:#2e9e6b; color:#fff; border-radius:999px; padding:15px; text-align:center; font-weight:800; font-size:17px; cursor:pointer;">Crear mi primera semana →</div>
+      </div>
+      </sc-if>
+
+      <!-- ============ ONBOARDING DONE ============ -->
+      <sc-if value="{{ sOnbDone }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:48px 30px 40px; text-align:center; color:#fff;">
+        <div style="font-size:56px;">🎉</div>
+        <div style="margin-top:14px; font-weight:800; font-size:30px; line-height:1.15;">¡Vuestra primera semana está lista!</div>
+        <div style="margin-top:12px; font-size:16px; font-weight:700; color:#d8f0e3; font-family:'Nunito Sans',sans-serif;">Hemos montado el plan del 18 al 24 de julio con vuestros platos.</div>
+        <div style="margin-top:26px; background:#fff; color:#26211c; border-radius:22px; padding:16px 18px; text-align:left; box-shadow:6px 6px 0 rgba(38,33,28,0.2);">
+          <div style="font-weight:800; font-size:15px; color:#e2432c;">Miércoles 22 · HOY</div>
+          <div style="margin-top:6px; font-size:15px; font-weight:700; font-family:'Nunito Sans',sans-serif;">☀ Macarrones con chistorra</div>
+          <div style="font-size:15px; font-weight:700; color:#6f675b; font-family:'Nunito Sans',sans-serif;">☾ Ensalada de pasta</div>
+        </div>
+        <div onClick="{{ goHome }}" style="margin-top:24px; background:#26211c; border-radius:999px; padding:15px; font-weight:800; font-size:17px; color:#fff8ec; cursor:pointer;">Ver mi semana →</div>
+        <div onClick="{{ goFamily }}" style="margin-top:14px; font-size:15px; font-weight:800; text-decoration:underline; cursor:pointer;">Invitar a mi familia</div>
+      </div>
+      </sc-if>
+
+      <!-- ============ HOME ============ -->
+      <sc-if value="{{ sHome }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:12px 22px 24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-size:28px; font-weight:800; color:#e2432c; transform:rotate(-2deg);">¡Ñam!</div>
+          <div style="text-align:right; font-family:'Nunito Sans',sans-serif;"><div style="font-size:13px; font-weight:800; color:#6f675b;">{{ house }}</div><div style="font-size:11px; color:#a1988b; font-weight:700;">código 6767 6767</div></div>
+        </div>
+        <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
+          <div onClick="{{ prevWeek }}" style="width:36px; height:36px; border-radius:12px; background:#fff; border:2px solid #eadfcd; display:flex; align-items:center; justify-content:center; font-weight:800; color:#6f675b; cursor:pointer;">‹</div>
+          <div style="text-align:center;"><div style="font-size:18px; font-weight:800;">{{ weekLabel }}</div><div style="font-size:12px; font-weight:800; color:#2e9e6b;">{{ weekBadge }}</div></div>
+          <div onClick="{{ nextWeek }}" style="width:36px; height:36px; border-radius:12px; background:#fff; border:2px solid #eadfcd; display:flex; align-items:center; justify-content:center; font-weight:800; color:#6f675b; cursor:pointer;">›</div>
+        </div>
+
+        <sc-if value="{{ notEdit }}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:16px; display:flex; flex-direction:column; gap:10px;">
+          <sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+            <sc-if value="{{ d.isToday }}" hint-placeholder-val="{{ true }}">
+              <div style="position:relative; margin-top:6px;">
+                <div style="position:absolute; top:-12px; right:14px; background:#f5b52e; padding:4px 14px; border-radius:999px; font-weight:800; font-size:13px; transform:rotate(4deg); box-shadow:0 4px 0 rgba(38,33,28,0.15); z-index:2;">HOY · {{ d.title }}</div>
+                <div style="background:#fff; border:3px solid #26211c; border-radius:24px; padding:18px; box-shadow:6px 6px 0 #f0e2c8;">
+                  <div style="display:flex; align-items:flex-start; gap:12px;">
+                    <div style="width:44px; height:44px; flex:none; border-radius:50%; background:#f5b52e; display:flex; align-items:center; justify-content:center; font-size:20px;">☀</div>
+                    <div><div style="font-size:12px; font-weight:800; color:#a1988b; letter-spacing:0.08em;">COMIDA</div><div style="font-size:19px; font-weight:800; line-height:1.2;">{{ d.comidaStr }}</div></div>
+                  </div>
+                  <div style="height:2px; background:#f0e2c8; margin:14px 0; border-radius:2px;"></div>
+                  <div style="display:flex; align-items:flex-start; gap:12px;">
+                    <div style="width:44px; height:44px; flex:none; border-radius:50%; background:#2e9e6b; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px;">☾</div>
+                    <div><div style="font-size:12px; font-weight:800; color:#a1988b; letter-spacing:0.08em;">CENA</div><div style="font-size:19px; font-weight:800;">{{ d.cenaStr }}</div></div>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ d.notToday }}" hint-placeholder-val="{{ true }}">
+              <div style="background:#fff; border-radius:18px; padding:12px 14px; display:flex; gap:12px; border:2px solid #eadfcd; opacity:{{ d.op }};">
+                <div style="width:46px; flex:none; text-align:center; border-radius:12px; background:#f6ecd8; padding:6px 0; align-self:flex-start;"><div style="font-weight:800; font-size:12px; color:#a1988b;">{{ d.short }}</div><div style="font-weight:800; font-size:16px; color:#6f675b;">{{ d.num }}</div></div>
+                <div style="flex:1; display:flex; flex-direction:column; gap:4px; font-size:14px; font-weight:700; line-height:1.3; font-family:'Nunito Sans',sans-serif;">
+                  <div style="display:flex; gap:8px;"><span style="color:#f5b52e; flex:none;">☀</span><span>{{ d.comidaStr }}</span></div>
+                  <div style="display:flex; gap:8px;"><span style="color:#2e9e6b; flex:none;">☾</span><span style="color:#6f675b;">{{ d.cenaStr }}</span></div>
+                </div>
+              </div>
+            </sc-if>
+          </sc-for>
+        </div>
+        <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}">
+          <div onClick="{{ startEdit }}" style="margin-top:16px; background:#26211c; color:#fff8ec; border-radius:999px; padding:14px; text-align:center; font-weight:800; font-size:16px; cursor:pointer;">✎ Editar la semana</div>
+        </sc-if>
+        <sc-if value="{{ isMember }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top:16px; text-align:center; font-size:13px; font-weight:700; color:#a1988b;">Solo el admin puede editar el plan.</div>
+        </sc-if>
+        </sc-if>
+
+        <sc-if value="{{ editMode }}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:14px; background:#26211c; color:#fff8ec; border-radius:20px; padding:12px 18px; display:flex; justify-content:space-between; align-items:center;">
+          <div><div style="font-weight:800; font-size:16px;">✎ Estás editando</div><div style="font-size:12px; color:#c9c0ae; font-weight:700; font-family:'Nunito Sans',sans-serif;">Toca un plato para cambiarlo</div></div>
+          <div onClick="{{ endEdit }}" style="background:#2e9e6b; color:#fff; border-radius:999px; padding:8px 16px; font-weight:800; font-size:14px; cursor:pointer;">✓ Hecho</div>
+        </div>
+        <div style="margin-top:14px; display:flex; flex-direction:column; gap:10px;">
+          <sc-for list="{{ editDays }}" as="d" hint-placeholder-count="7">
+            <div style="background:#fff; border:2px dashed #eadfcd; border-radius:18px; padding:12px 14px;">
+              <div style="font-weight:800; font-size:15px; color:{{ d.titleColor }};">{{ d.title }}{{ d.todayTag }}</div>
+              <div style="margin-top:8px; display:flex; flex-direction:column; gap:8px;">
+                <sc-for list="{{ d.comida }}" as="c" hint-placeholder-count="1">
+                  <div onClick="{{ c.onTap }}" style="display:flex; align-items:center; gap:8px; background:#fff4e0; border-radius:12px; padding:9px 12px; font-size:14px; font-weight:700; cursor:pointer; font-family:'Nunito Sans',sans-serif;"><span style="color:#f5b52e;">☀</span><span style="flex:1;">{{ c.name }}</span><span style="color:#a1988b;">✎</span></div>
+                </sc-for>
+                <sc-for list="{{ d.cena }}" as="c" hint-placeholder-count="1">
+                  <div onClick="{{ c.onTap }}" style="display:flex; align-items:center; gap:8px; background:#e9f6ef; border-radius:12px; padding:9px 12px; font-size:14px; font-weight:700; cursor:pointer; font-family:'Nunito Sans',sans-serif;"><span style="color:#2e9e6b;">☾</span><span style="flex:1;">{{ c.name }}</span><span style="color:#a1988b;">✎</span></div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
+      </div>
+      </sc-if>
+
+      <!-- ============ PLATOS ============ -->
+      <sc-if value="{{ sDishes }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:14px 22px 24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-weight:800; font-size:24px;">{{ dishesTitle }}</div>
+          <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}"><div onClick="{{ openAddCatalog }}" style="background:#2e9e6b; color:#fff; border-radius:999px; width:38px; height:38px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:22px; cursor:pointer;">+</div></sc-if>
+        </div>
+        <div style="font-size:13px; font-weight:700; color:#a1988b;">{{ dishCount }} platos en el catálogo de {{ house }}</div>
+        <input value="{{ dishQuery }}" onInput="{{ onDishQuery }}" placeholder="⌕ Buscar…" style="margin-top:12px; width:100%; border:2px solid #eadfcd; background:#fff; border-radius:999px; padding:10px 18px; font-size:15px; font-weight:700; font-family:'Nunito Sans',sans-serif; color:#26211c; outline:none;">
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+          <sc-for list="{{ dishFilterOpts }}" as="o" hint-placeholder-count="5"><span onClick="{{ o.onTap }}" style="{{ o.style }}">{{ o.label }}</span></sc-for>
+        </div>
+        <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+          <sc-for list="{{ dishItems }}" as="d" hint-placeholder-count="6">
+            <div onClick="{{ d.onEdit }}" style="background:#fff; border:2px solid #eadfcd; border-radius:16px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; cursor:{{ d.cursor }};">
+              <div><div style="font-weight:800; font-size:15px;">{{ d.name }}</div><div style="font-size:12px; font-weight:700; color:#a1988b; font-family:'Nunito Sans',sans-serif;">{{ d.meta }}</div></div>
+              <span style="color:#a1988b; font-weight:800;">{{ d.icon }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ isMember }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top:14px; background:#d8f0e2; border-radius:18px; padding:12px 16px; font-size:13px; font-weight:700; color:#20714c; line-height:1.4; font-family:'Nunito Sans',sans-serif;">💡 ¿Echas algo de menos? Sugiere un plato y le llegará a María (admin) para añadirlo al catálogo.</div>
+          <div onClick="{{ suggestDish }}" style="margin-top:10px; border:2px dashed #2e9e6b; color:#2e9e6b; border-radius:999px; padding:13px; text-align:center; font-weight:800; font-size:15px; cursor:pointer;">+ Sugerir un plato</div>
+        </sc-if>
+      </div>
+      </sc-if>
+
+      <!-- ============ FAMILIA ============ -->
+      <sc-if value="{{ sFamily }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:14px 22px 24px;">
+        <sc-if value="{{ editingHouse }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input value="{{ house }}" onInput="{{ onHouse }}" style="flex:1; border:2px solid #26211c; border-radius:14px; padding:8px 12px; font-size:20px; font-weight:800; font-family:'Baloo 2',sans-serif; color:#26211c; outline:none;">
+            <span onClick="{{ saveHouse }}" style="background:#2e9e6b; color:#fff; border-radius:12px; padding:9px 14px; font-weight:800; cursor:pointer;">✓</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ notEditingHouse }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div style="font-weight:800; font-size:24px;">{{ house }}</div>
+            <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}"><span onClick="{{ editHouse }}" style="color:#a1988b; font-weight:800; cursor:pointer;">✎</span></sc-if>
+          </div>
+        </sc-if>
+        <div style="font-size:13px; font-weight:700; color:#a1988b;">{{ familySub }}</div>
+
+        <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top:16px; background:#f5b52e; border-radius:22px; padding:18px 20px; box-shadow:5px 5px 0 #f0e2c8;">
+            <div style="font-size:13px; font-weight:800; color:#8a6512;">CÓDIGO DE LA CASA</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+              <div style="font-weight:800; font-size:32px; letter-spacing:0.08em;">6767 6767</div>
+              <div onClick="{{ share }}" style="background:#26211c; color:#fff8ec; border-radius:999px; padding:8px 18px; font-weight:800; font-size:14px; cursor:pointer;">Compartir</div>
+            </div>
+            <div style="margin-top:6px; font-size:13px; font-weight:700; color:#8a6512; font-family:'Nunito Sans',sans-serif;">Con este código tu familia entra a ver el plan.</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isMember }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top:16px; background:#fff; border:2px solid #eadfcd; border-radius:22px; padding:18px 20px;">
+            <div style="font-size:13px; font-weight:800; color:#a1988b;">CÓDIGO DE LA CASA</div>
+            <div style="margin-top:6px; font-weight:800; font-size:32px; letter-spacing:0.08em;">6767 6767</div>
+          </div>
+        </sc-if>
+
+        <div style="margin-top:20px; font-size:13px; font-weight:800; color:#a1988b;">MIEMBROS</div>
+        <div style="margin-top:8px; display:flex; flex-direction:column; gap:8px;">
+          <sc-for list="{{ members }}" as="m" hint-placeholder-count="3">
+            <div style="background:#fff; border:2px solid #eadfcd; border-radius:16px; padding:12px 16px; display:flex; align-items:center; gap:12px;">
+              <div style="width:38px; height:38px; border-radius:50%; background:{{ m.avatarBg }}; display:flex; align-items:center; justify-content:center; font-weight:800; color:{{ m.avatarColor }};">{{ m.initial }}</div>
+              <div style="flex:1;"><div style="font-weight:800; font-size:15px;">{{ m.name }}</div><div style="font-size:12px; font-weight:700; color:#a1988b; font-family:'Nunito Sans',sans-serif;">{{ m.email }}</div></div>
+              <sc-if value="{{ m.admin }}" hint-placeholder-val="{{ true }}"><span style="background:#fdf1d6; color:#8a6512; font-size:10px; font-weight:800; letter-spacing:0.1em; border-radius:6px; padding:3px 7px;">ADMIN</span></sc-if>
+            </div>
+          </sc-for>
+        </div>
+
+        <div onClick="{{ cycleWeekStart }}" style="margin-top:18px; background:#fff; border:2px solid #eadfcd; border-radius:16px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:15px; cursor:{{ weekStartCursor }};">
+          <span>La semana empieza en</span><span style="color:{{ weekStartColor }};">{{ weekStartLabel }}</span>
+        </div>
+        <sc-if value="{{ isMember }}" hint-placeholder-val="{{ true }}"><div style="margin-top:6px; font-size:12px; font-weight:700; color:#a1988b;">Solo el admin puede cambiar los ajustes de la casa.</div></sc-if>
+        <div style="margin:14px 0 4px; display:flex; justify-content:center;">
+          <span onClick="{{ logout }}" style="padding:11px 14px; font-size:15px; font-weight:800; color:#2e9e6b; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:2px; cursor:pointer;" style-hover="color:#20714c;">Cerrar sesión</span>
+        </div>
+      </div>
+      </sc-if>
+
+    </div>
+
+    <!-- ============ BOTTOM NAV ============ -->
+    <sc-if value="{{ navVisible }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:none; border-top:2px solid #f0e2c8; background:#fff; display:flex; padding:12px 10px 26px; font-size:12px; font-weight:800; text-align:center;">
+        <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="3"><div onClick="{{ n.onTap }}" style="flex:1; cursor:pointer; color:{{ n.color }};">{{ n.glyph }}<br>{{ n.label }}</div></sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ============ SWAP SHEET ============ -->
+    <sc-if value="{{ swapOpen }}" hint-placeholder-val="{{ true }}">
+      <div onClick="{{ closeSwap }}" style="position:absolute; inset:0; background:rgba(38,33,28,0.45); z-index:20;"></div>
+      <div style="position:absolute; left:0; right:0; bottom:0; z-index:21; background:#fff; border-radius:28px 28px 0 0; padding:18px 22px 26px; box-shadow:0 -12px 40px rgba(38,33,28,0.25); max-height:82%; overflow-y:auto;" class="scb">
+        <div style="width:44px; height:5px; background:#eadfcd; border-radius:3px; margin:0 auto;"></div>
+        <div style="margin-top:14px; font-weight:800; font-size:18px;">{{ swapTitle }}</div>
+        <div style="font-size:13px; color:#a1988b; font-weight:700; font-family:'Nunito Sans',sans-serif;">{{ swapCurrent }}</div>
+        <input value="{{ swapQuery }}" onInput="{{ onSwapQuery }}" placeholder="⌕ Busca un plato…" style="margin-top:14px; width:100%; background:#fff8ec; border:2px solid #eadfcd; border-radius:999px; padding:12px 18px; font-size:15px; font-weight:700; font-family:'Nunito Sans',sans-serif; color:#26211c; outline:none;">
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <sc-for list="{{ swapFilterOpts }}" as="o" hint-placeholder-count="4"><span onClick="{{ o.onTap }}" style="{{ o.style }}">{{ o.label }}</span></sc-for>
+        </div>
+        <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+          <sc-for list="{{ swapResults }}" as="r" hint-placeholder-count="4">
+            <div onClick="{{ r.onPick }}" style="display:flex; justify-content:space-between; align-items:center; padding:12px 14px; background:#fff8ec; border-radius:14px; font-size:15px; font-weight:700; cursor:pointer;"><span>{{ r.name }}</span><span style="font-size:12px; color:#a1988b;">{{ r.tipoUp }}</span></div>
+          </sc-for>
+        </div>
+        <div onClick="{{ openAddNew }}" style="margin-top:14px; border:2px dashed #2e9e6b; color:#2e9e6b; border-radius:999px; padding:13px; text-align:center; font-weight:800; font-size:15px; cursor:pointer;">+ Añadir un plato nuevo</div>
+      </div>
+    </sc-if>
+
+    <!-- ============ ADD / EDIT DISH ============ -->
+    <sc-if value="{{ addOpen }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute; inset:0; z-index:30; background:#fff; overflow-y:auto;" class="scb">
+        <div style="display:flex; justify-content:space-between; padding:14px 24px 8px; font-size:13px; font-weight:700;"><span>9:41</span><span>●●●</span></div>
+        <div style="padding:8px 24px 32px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-weight:800; font-size:20px;">{{ addTitle }}</div>
+            <div onClick="{{ closeAdd }}" style="width:34px; height:34px; border-radius:50%; background:#fff8ec; border:2px solid #eadfcd; display:flex; align-items:center; justify-content:center; font-weight:800; color:#6f675b; cursor:pointer;">✕</div>
+          </div>
+          <div style="margin-top:16px; font-size:13px; font-weight:800; color:#a1988b;">NOMBRE DEL PLATO</div>
+          <input value="{{ addName }}" onInput="{{ onAddName }}" placeholder="Ej. Lubina a la espalda" style="margin-top:6px; width:100%; background:#fff8ec; border:2px solid #26211c; border-radius:16px; padding:13px 16px; font-size:16px; font-weight:700; font-family:'Nunito Sans',sans-serif; color:#26211c; outline:none;">
+          <sc-if value="{{ showSaveChoice }}" hint-placeholder-val="{{ true }}">
+            <div style="margin-top:18px; font-size:13px; font-weight:800; color:#a1988b;">¿LO GUARDAMOS?</div>
+            <div style="margin-top:8px; display:flex; flex-direction:column; gap:8px;">
+              <sc-for list="{{ saveOpts }}" as="o" hint-placeholder-count="2"><div onClick="{{ o.onTap }}" style="{{ o.style }}"><span style="{{ o.dot }}"></span>{{ o.label }}</div></sc-for>
+            </div>
+          </sc-if>
+          <div style="margin-top:18px; font-size:13px; font-weight:800; color:#a1988b;">TIPO DE PLATO</div>
+          <div style="margin-top:8px; display:flex; gap:8px;"><sc-for list="{{ tipoOpts }}" as="o" hint-placeholder-count="3"><span onClick="{{ o.onTap }}" style="{{ o.style }}">{{ o.label }}</span></sc-for></div>
+          <div style="margin-top:16px; font-size:13px; font-weight:800; color:#a1988b;">¿CUÁNDO SE COME?</div>
+          <div style="margin-top:8px; display:flex; gap:8px;"><sc-for list="{{ frecOpts }}" as="o" hint-placeholder-count="3"><span onClick="{{ o.onTap }}" style="{{ o.style }}">{{ o.label }}</span></sc-for></div>
+          <div style="margin-top:16px; font-size:13px; font-weight:800; color:#a1988b;">MOMENTO DEL DÍA</div>
+          <div style="margin-top:8px; display:flex; gap:8px;"><sc-for list="{{ momentoOpts }}" as="o" hint-placeholder-count="3"><span onClick="{{ o.onTap }}" style="{{ o.style }}">{{ o.label }}</span></sc-for></div>
+          <div style="margin-top:16px; font-size:13px; font-weight:800; color:#a1988b;">INGREDIENTE PRINCIPAL <span style="color:#c9c0ae; font-weight:700;">(opcional)</span></div>
+          <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:8px;"><sc-for list="{{ ingrOpts }}" as="o" hint-placeholder-count="6"><span onClick="{{ o.onTap }}" style="{{ o.style }}">{{ o.label }}</span></sc-for></div>
+          <div onClick="{{ submitAdd }}" style="margin-top:22px; background:#26211c; color:#fff8ec; border-radius:999px; padding:14px; text-align:center; font-weight:800; font-size:17px; cursor:pointer;">{{ addSubmitLabel }}</div>
+          <sc-if value="{{ showDelete }}" hint-placeholder-val="{{ true }}">
+            <div onClick="{{ askDelete }}" style="margin-top:12px; text-align:center; font-weight:800; font-size:15px; color:#e2432c; cursor:pointer;">Borrar este plato</div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ CONFIRM DELETE ============ -->
+    <sc-if value="{{ confirmDeleteOpen }}" hint-placeholder-val="{{ true }}">
+      <div onClick="{{ cancelDelete }}" style="position:absolute; inset:0; z-index:45; background:rgba(38,33,28,0.5); display:flex; align-items:center; justify-content:center; padding:28px;">
+        <div onClick="{{ stopProp }}" style="background:#fff8ec; border-radius:26px; padding:26px 24px; width:100%; max-width:320px; text-align:center; box-shadow:0 20px 50px rgba(38,33,28,0.35);">
+          <div style="width:60px; height:60px; margin:0 auto; border-radius:50%; background:#ffdcd5; display:flex; align-items:center; justify-content:center; font-size:28px;">🗑</div>
+          <div style="margin-top:16px; font-weight:800; font-size:20px; line-height:1.2;">¿Borrar “{{ deleteName }}”?</div>
+          <div style="margin-top:8px; font-size:14px; font-weight:700; color:#6f675b; line-height:1.4; font-family:'Nunito Sans',sans-serif;">Se quitará del catálogo de la casa. No afecta a las semanas ya planificadas.</div>
+          <div onClick="{{ confirmDelete }}" style="margin-top:20px; background:#e2432c; color:#fff; border-radius:999px; padding:14px; font-weight:800; font-size:16px; cursor:pointer;">Sí, borrar</div>
+          <div onClick="{{ cancelDelete }}" style="margin-top:10px; padding:12px; font-weight:800; font-size:15px; color:#6f675b; cursor:pointer;">Cancelar</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ TOAST ============ -->
+    <sc-if value="{{ toastOpen }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute; left:0; right:0; bottom:96px; z-index:40; display:flex; justify-content:center; pointer-events:none;">
+        <div style="background:#26211c; color:#fff8ec; border-radius:999px; padding:11px 22px; font-weight:800; font-size:14px; box-shadow:0 8px 24px rgba(38,33,28,0.3);">{{ toast }}</div>
+      </div>
+    </sc-if>
+
+  </div>
+
+  <div style="font-size:12px; font-weight:700; color:#8a8378; text-align:center; max-width:420px;">Flujo conectado: acceso · onboarding · plan semanal (editar / semana siguiente) · platos · familia. Cambia entre Admin y Miembro arriba.</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.CATALOG = [
+      {name:'Cocido (plato único)', tipo:'Único', momento:'Comida', frec:'Cualquiera'},
+      {name:'Crema de calabacín', tipo:'Primero', momento:'Ambos', frec:'Diario'},
+      {name:'Dorada a la plancha', tipo:'Segundo', momento:'Ambos', frec:'Cualquiera'},
+      {name:'Macarrones con chistorra', tipo:'Único', momento:'Comida', frec:'Finde'},
+      {name:'Solomillo con roquefort', tipo:'Segundo', momento:'Cena', frec:'Finde'},
+      {name:'Salmorejo', tipo:'Primero', momento:'Comida', frec:'Cualquiera'},
+      {name:'Pizza', tipo:'Único', momento:'Ambos', frec:'Finde'},
+      {name:'Tortilla francesa', tipo:'Segundo', momento:'Cena', frec:'Diario'},
+      {name:'Lentejas', tipo:'Único', momento:'Comida', frec:'Diario'},
+      {name:'Gazpacho', tipo:'Primero', momento:'Ambos', frec:'Cualquiera'},
+      {name:'Sopa de fideos', tipo:'Primero', momento:'Cena', frec:'Diario'},
+      {name:'Hamburguesa completa', tipo:'Segundo', momento:'Comida', frec:'Cualquiera'},
+      {name:'Lubina a la plancha', tipo:'Segundo', momento:'Ambos', frec:'Cualquiera'},
+      {name:'Ensalada de pasta', tipo:'Único', momento:'Ambos', frec:'Cualquiera'},
+      {name:'Judías verdes con jamón', tipo:'Primero', momento:'Comida', frec:'Diario'},
+      {name:'Espinacas con bechamel', tipo:'Primero', momento:'Comida', frec:'Diario'},
+      {name:'Sopa de letras', tipo:'Primero', momento:'Cena', frec:'Diario'},
+      {name:'Crema de calabaza', tipo:'Primero', momento:'Ambos', frec:'Diario'},
+      {name:'Macarrones con queso (plato único)', tipo:'Único', momento:'Cena', frec:'Cualquiera'}
+    ];
+    this.DAYS = [
+      [{dow:'Sábado',num:18},{dow:'Domingo',num:19},{dow:'Lunes',num:20},{dow:'Martes',num:21},{dow:'Miércoles',num:22},{dow:'Jueves',num:23},{dow:'Viernes',num:24}],
+      [{dow:'Sábado',num:25},{dow:'Domingo',num:26},{dow:'Lunes',num:27},{dow:'Martes',num:28},{dow:'Miércoles',num:29},{dow:'Jueves',num:30},{dow:'Viernes',num:31}]
+    ];
+    this.ONB = ['Lentejas','Tortilla francesa','Cocido','Salmorejo','Dorada a la plancha','Pizza','Sopa de letras','Chuletas de cerdo','Hamburguesa','Lomo de cerdo','Gazpacho','Macarrones con tomate','Judías verdes','Crema de calabacín','Paella','Merluza a la plancha','Pollo asado','Ensalada mixta','Revuelto de setas','Sopa de fideos','Espinacas con bechamel','Solomillo con roquefort','Croquetas','Filete empanado','Arroz a la cubana','Guisantes con jamón','Pescado al horno','Sándwich mixto'];
+    this.state = this.freshState();
+  }
+
+  freshState(){
+    return {
+      screen:'login', role:'admin', editMode:false, week:0,
+      house:'Casa JG', weekStart:'Sábado', editingHouse:false,
+      email:'maria@correo.com',
+      plans: this.initialPlans(),
+      catalog: this.CATALOG.map(d=>({...d})),
+      swap:null, swapQuery:'', swapFilter:'Todos',
+      add:null, addForm:null,
+      onbSel: this.ONB.slice(0,20),
+      rules: {legumbres:{on:true,n:1}, pescado:{on:true,n:2}, huevo:{on:true,n:2}, noPastaCena:{on:true}, cenaUnPlato:{on:true}},
+      dishQuery:'', dishFilter:'Todos',
+      toast:''
+    };
+  }
+
+  initialPlans(){
+    return [
+      [
+        {comida:['Salmorejo','Pizza'], cena:['Tortilla francesa']},
+        {comida:['Brunch'], cena:['Sopa de fideos']},
+        {comida:['Judías verdes con jamón','Hamburguesa completa'], cena:['Gazpacho']},
+        {comida:['Crema de calabacín','Lubina a la plancha'], cena:['Tortilla francesa']},
+        {comida:['Macarrones con chistorra'], cena:['Ensalada de pasta']},
+        {comida:['Espinacas con bechamel','Dorada a la plancha'], cena:['Solomillo con roquefort']},
+        {comida:['Cocido'], cena:['Macarrones con queso']}
+      ],
+      [
+        {comida:['Gazpacho','Lomo de cerdo'], cena:['Pizza']},
+        {comida:['Paella'], cena:['Crema de calabaza']},
+        {comida:['Lentejas'], cena:['Tortilla francesa']},
+        {comida:['Ensalada mixta','Merluza a la plancha'], cena:['Sopa de fideos']},
+        {comida:['Macarrones con tomate'], cena:['Revuelto de setas']},
+        {comida:['Judías verdes','Pollo asado'], cena:['Gazpacho']},
+        {comida:['Cocido'], cena:['Sándwich mixto']}
+      ]
+    ];
+  }
+
+  clonePlans(){ return this.state.plans.map(w=>w.map(d=>({comida:d.comida.slice(), cena:d.cena.slice()}))); }
+  set(patch){ this.setState(patch); }
+  showToast(m){ this.setState({toast:m}); clearTimeout(this._t); this._t=setTimeout(()=>this.setState({toast:''}),1800); }
+
+  reset(){ this.setState(this.freshState()); }
+  setAdmin(){ this.setState({role:'admin', editMode:false, swap:null, add:null}); }
+  setMember(){ this.setState({role:'member', editMode:false, swap:null, add:null}); }
+
+  onEmail(e){ this.set({email:e.target.value}); }
+  onHouse(e){ this.set({house:e.target.value}); }
+
+  sendMagic(){ this.set({screen:'magic'}); }
+  openLink(){ this.set({screen:'confirmed'}); }
+  goOnb1(){ this.set({screen:'onb1'}); }
+  goOnb2(){ this.set({screen:'onb2'}); }
+  goOnb2m(){ this.set({screen:'onb2m'}); }
+  goOnb3(){ this.set({screen:'onb3'}); }
+  toggleRule(k){ const rules={...this.state.rules, [k]:{...this.state.rules[k], on:!this.state.rules[k].on}}; this.set({rules}); }
+  bumpRule(k,d){ const r=this.state.rules[k]; const n=Math.min(7,Math.max(1,(r.n||1)+d)); const rules={...this.state.rules,[k]:{...r,n,on:true}}; this.set({rules}); }
+  finishRules(){ this.set({screen:'onbDone'}); }
+  pickReco(){ this.showToast('Usaremos los platos de siempre'); }
+  finishOnb(){ this.set({screen:'onb3'}); }
+  finishOnbManual(){ if(this.state.onbSel.length>=20) this.set({screen:'onb3'}); else this.showToast('Elige al menos 20 platos'); }
+  onbToggle(name){ const s=this.state.onbSel.slice(); const i=s.indexOf(name); if(i>=0)s.splice(i,1); else s.push(name); this.set({onbSel:s}); }
+
+  goHome(){ this.set({screen:'home', editMode:false, swap:null, add:null, editingHouse:false}); }
+  goDishes(){ this.set({screen:'dishes', swap:null, add:null, editingHouse:false}); }
+  goFamily(){ this.set({screen:'family', swap:null, add:null}); }
+  logout(){ this.reset(); }
+
+  prevWeek(){ this.set({week:Math.max(0,this.state.week-1), editMode:false}); }
+  nextWeek(){ this.set({week:Math.min(1,this.state.week+1), editMode:false}); }
+  startEdit(){ this.set({editMode:true}); }
+  endEdit(){ this.set({editMode:false}); this.showToast('✓ Semana guardada'); }
+
+  openSwap(dayIdx, meal, dishIdx){ this.set({swap:{dayIdx,meal,dishIdx}, swapQuery:'', swapFilter:'Todos'}); }
+  closeSwap(){ this.set({swap:null}); }
+  onSwapQuery(e){ this.set({swapQuery:e.target.value}); }
+  pickSwap(name){
+    const s=this.state.swap; const plans=this.clonePlans();
+    const arr=plans[this.state.week][s.dayIdx][s.meal];
+    if(s.dishIdx<arr.length) arr[s.dishIdx]=name; else arr.push(name);
+    this.set({plans, swap:null}); this.showToast('✓ Plato actualizado');
+  }
+
+  blankForm(){ return {name:'', save:true, tipo:'Segundo', frec:'Cualquiera', momento:'☀ Comida', ingr:null, editIndex:-1}; }
+  openAddNew(){ this.set({add:{mode:'slot', slot:this.state.swap}, addForm:this.blankForm()}); }
+  openAddCatalog(){ this.set({add:{mode:'catalog'}, addForm:this.blankForm()}); }
+  openEdit(i){ const d=this.state.catalog[i]; const mm=d.momento==='Comida'?'☀ Comida':d.momento==='Cena'?'☾ Cena':'Ambos'; this.set({add:{mode:'edit'}, addForm:{name:d.name,save:true,tipo:d.tipo,frec:d.frec,momento:mm,ingr:null,editIndex:i}}); }
+  closeAdd(){ this.set({add:null}); }
+  askDelete(){ const f=this.state.addForm; this.set({confirmDelete:{index:f.editIndex, name:f.name}}); }
+  cancelDelete(){ this.set({confirmDelete:null}); }
+  stopProp(e){ e.stopPropagation(); }
+  doDelete(){ const cd=this.state.confirmDelete; if(!cd)return; const catalog=this.state.catalog.slice(); catalog.splice(cd.index,1); this.set({catalog, confirmDelete:null, add:null}); this.showToast('✓ Plato borrado'); }
+  setForm(k,v){ this.set({addForm:{...this.state.addForm,[k]:v}}); }
+  onAddName(e){ this.setForm('name', e.target.value); }
+  submitAdd(){
+    const st=this.state; const f=st.addForm; const name=(f.name||'').trim(); if(!name){ this.showToast('Escribe un nombre'); return; }
+    const momento = f.momento==='☀ Comida'?'Comida':f.momento==='☾ Cena'?'Cena':'Ambos';
+    let catalog=st.catalog.slice();
+    if(st.add.mode==='edit'){ catalog[f.editIndex]={...catalog[f.editIndex],name,tipo:f.tipo,momento,frec:f.frec}; this.set({catalog,add:null}); this.showToast('✓ Plato guardado'); return; }
+    if(f.save || st.add.mode==='catalog'){ if(!catalog.some(d=>d.name===name)) catalog.push({name,tipo:f.tipo,momento,frec:f.frec}); }
+    if(st.add.mode==='slot'){ const s=st.add.slot; const plans=this.clonePlans(); const arr=plans[st.week][s.dayIdx][s.meal]; if(s.dishIdx<arr.length)arr[s.dishIdx]=name; else arr.push(name); this.set({plans,catalog,add:null,swap:null}); this.showToast('✓ Añadido al plan'); return; }
+    this.set({catalog,add:null}); this.showToast('✓ Plato añadido al catálogo');
+  }
+
+  onDishQuery(e){ this.set({dishQuery:e.target.value}); }
+  suggestDish(){ this.showToast('✓ Sugerencia enviada a María'); }
+  share(){ this.showToast('✓ Enlace de invitación copiado'); }
+  joinCode(){ this.showToast('Introduce el código que te compartieron'); }
+  editHouse(){ this.set({editingHouse:true}); }
+  saveHouse(){ this.set({editingHouse:false}); this.showToast('✓ Nombre actualizado'); }
+  cycleWeekStart(){ if(this.state.role!=='admin')return; const o=['Sábado','Domingo','Lunes']; const i=o.indexOf(this.state.weekStart); this.set({weekStart:o[(i+1)%3]}); }
+  setWeekStart(v){ this.set({weekStart:v}); }
+
+  pill(active, extra){ const base='border-radius:999px;font-weight:800;cursor:pointer;'+(extra||''); return base + (active? 'background:#26211c;color:#fff8ec;border:2px solid #26211c;' : 'background:#fff8ec;color:#6f675b;border:2px solid #eadfcd;'); }
+
+  renderVals(){
+    const st=this.state;
+    const isAdmin = st.role==='admin';
+    const greenScreen = ['login','confirmed','onbDone'].includes(st.screen);
+    const nav = ['home','dishes','family'].includes(st.screen);
+
+    // week view models
+    const wk=st.week; const meta=this.DAYS[wk]; const plan=st.plans[wk];
+    const todayIdx = wk===0?4:-1;
+    const SHORT={'Sábado':'SÁB','Domingo':'DOM','Lunes':'LUN','Martes':'MAR','Miércoles':'MIÉ','Jueves':'JUE','Viernes':'VIE'};
+    const days = meta.map((m,idx)=>{ const p=plan[idx]; return {
+      key:'d'+idx, title:m.dow+' '+m.num, short:SHORT[m.dow], num:''+m.num,
+      isToday: idx===todayIdx, notToday: idx!==todayIdx,
+      op: (wk===0 && idx<todayIdx)? '0.5':'1',
+      comidaStr:p.comida.join(' · '), cenaStr:p.cena.join(' · ')
+    };});
+    const editDays = meta.map((m,idx)=>{ const p=plan[idx]; const today=idx===todayIdx; return {
+      key:'e'+idx, title:m.dow+' '+m.num,
+      titleColor: today?'#e2432c':'#26211c', todayTag: today?' · HOY':'',
+      comida:p.comida.map((n,i)=>({name:n,onTap:()=>this.openSwap(idx,'comida',i)})),
+      cena:p.cena.map((n,i)=>({name:n,onTap:()=>this.openSwap(idx,'cena',i)})),
+      onAddComida:()=>this.openSwap(idx,'comida',p.comida.length),
+      onAddCena:()=>this.openSwap(idx,'cena',p.cena.length)
+    };});
+
+    // swap
+    let swapTitle='', swapCurrent='';
+    if(st.swap){ const s=st.swap; const dm=this.DAYS[wk][s.dayIdx]; const ml=s.meal==='comida'?'comida':'cena'; swapTitle='Cambiar la '+ml+' del '+dm.dow.toLowerCase(); const arr=st.plans[wk][s.dayIdx][s.meal]; swapCurrent = s.dishIdx<arr.length? ('Ahora: '+arr[s.dishIdx]) : 'Vas a añadir un plato'; }
+    const sf=st.swapFilter; const sq=(st.swapQuery||'').trim().toLowerCase();
+    const swapResults = st.catalog.filter(d=>{ const okq=!sq||d.name.toLowerCase().includes(sq); let okf=true; if(sf==='Primeros')okf=d.tipo==='Primero'; else if(sf==='Segundos')okf=d.tipo==='Segundo'; else if(sf==='Únicos')okf=d.tipo==='Único'; return okq&&okf; }).map(d=>({name:d.name, tipoUp:d.tipo.toUpperCase(), onPick:()=>this.pickSwap(d.name)}));
+    const swapFilterOpts = ['Todos','Primeros','Segundos','Únicos'].map(l=>({label:l, style:this.pill(sf===l,'padding:6px 14px;font-size:13px;'), onTap:()=>this.set({swapFilter:l})}));
+
+    // dishes
+    const dq=(st.dishQuery||'').trim().toLowerCase(); const df=st.dishFilter;
+    const dishItems = st.catalog.map((d,i)=>({d,i})).filter(({d})=>{ const okq=!dq||d.name.toLowerCase().includes(dq); let okf=true; if(df==='☀ Comida')okf=(d.momento==='Comida'||d.momento==='Ambos'); else if(df==='☾ Cena')okf=(d.momento==='Cena'||d.momento==='Ambos'); else if(df==='Diario')okf=d.frec==='Diario'; else if(df==='Finde')okf=d.frec==='Finde'; return okq&&okf; }).map(({d,i})=>{ const mi=d.momento==='Comida'?'☀ Comida':d.momento==='Cena'?'☾ Cena':'Ambos'; return {name:d.name, meta:d.tipo+' · '+mi+' · '+d.frec, onEdit: isAdmin?(()=>this.openEdit(i)):(()=>{}), icon: isAdmin?'✎':'', cursor: isAdmin?'pointer':'default'}; });
+    const dishFilterOpts = ['Todos','☀ Comida','☾ Cena','Diario','Finde'].map(l=>({label:l, style:this.pill(df===l,'padding:6px 14px;font-size:13px;'), onTap:()=>this.set({dishFilter:l})}));
+
+    // add form option groups
+    const f=st.addForm||this.blankForm();
+    const flex='flex:1;text-align:center;padding:9px 0;font-size:14px;';
+    const tipoOpts=['Primero','Segundo','Único'].map(l=>({label:l, style:this.pill(f.tipo===l,flex), onTap:()=>this.setForm('tipo',l)}));
+    const frecOpts=['Diario','Finde','Cualquiera'].map(l=>({label:l, style:this.pill(f.frec===l,flex), onTap:()=>this.setForm('frec',l)}));
+    const momentoOpts=['☀ Comida','☾ Cena','Ambos'].map(l=>({label:l, style:this.pill(f.momento===l,flex), onTap:()=>this.setForm('momento',l)}));
+    const ingrOpts=['Verdura','Huevo','Legumbre','Pasta','Carne','Pescado'].map(l=>({label:l, style:this.pill(f.ingr===l,'padding:8px 14px;font-size:14px;'), onTap:()=>this.setForm('ingr', f.ingr===l?null:l)}));
+    const mkSave=(active)=> 'display:flex;gap:10px;align-items:center;border-radius:16px;padding:12px 14px;font-size:14px;font-weight:800;cursor:pointer;'+(active?'background:#e9f6ef;border:2px solid #2e9e6b;color:#26211c;':'background:#fff8ec;border:2px solid #eadfcd;color:#6f675b;');
+    const dot=(active)=> active? 'width:20px;height:20px;flex:none;border-radius:50%;border:6px solid #2e9e6b;box-sizing:border-box;' : 'width:20px;height:20px;flex:none;border-radius:50%;border:2px solid #c9c0ae;box-sizing:border-box;';
+    const saveOpts=[{label:'Solo esta vez', v:false},{label:'Guardarlo en el catálogo', v:true}].map(o=>({label:o.label, style:mkSave(f.save===o.v), dot:dot(f.save===o.v), onTap:()=>this.setForm('save',o.v)}));
+    const addMode = st.add?st.add.mode:'catalog';
+    let addSubmitLabel='Guardar plato';
+    if(addMode==='slot'){ const s=st.add.slot; const dm=this.DAYS[wk][s.dayIdx]; addSubmitLabel='Añadir al '+dm.dow.toLowerCase(); }
+    else if(addMode==='edit') addSubmitLabel='Guardar cambios';
+
+    // onboarding manual
+    const onbItems=this.ONB.map(n=>{ const sel=st.onbSel.includes(n); return {name:n, label: n+(sel?' ✓':''), style:this.pill(sel,'padding:8px 16px;font-size:14px;'), onTap:()=>this.onbToggle(n)}; });
+    const onbEnough=st.onbSel.length>=20;
+    const onbBtnStyle = onbEnough? 'background:#2e9e6b;color:#fff;' : 'background:#d8f0e2;color:#8fbfa5;';
+
+    // onboarding rules (step 3)
+    const R=st.rules;
+    const ruleDefs=[
+      {k:'legumbres', label:'Legumbres al menos ', suffix:' a la semana', num:true},
+      {k:'pescado', label:'Pescado al menos ', suffix:' a la semana', num:true},
+      {k:'huevo', label:'Huevo al menos ', suffix:' a la semana', num:true},
+      {k:'noPastaCena', label:'No pasta para cenar', suffix:'', num:false},
+      {k:'cenaUnPlato', label:'Cena con un solo plato principal', suffix:'', num:false}
+    ];
+    const ruleItems=ruleDefs.map(d=>{ const r=R[d.k]; const on=r.on;
+      const rowStyle='border-radius:18px; padding:13px 15px; display:flex; align-items:center; gap:12px; cursor:default; '+(on?'background:#fff; border:2px solid #2e9e6b;':'background:#fff8ec; border:2px solid #eadfcd;');
+      const boxStyle='width:26px; height:26px; flex:none; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; cursor:pointer; '+(on?'background:#2e9e6b; color:#fff;':'background:#fff; border:2px solid #c9c0ae; color:transparent;');
+      return {k:d.k, label:d.label, suffix: (d.num? (r.n+' '+(r.n===1?'vez':'veces')) : '')+d.suffix,
+        rowStyle, boxStyle, check: on?'✓':'', hasNum: d.num&&on, n:r.n,
+        onToggle:()=>this.toggleRule(d.k), onMinus:()=>this.bumpRule(d.k,-1), onPlus:()=>this.bumpRule(d.k,1)};
+    });
+
+    // weekStart opts (onboarding)
+    const weekStartOpts=['Sábado','Domingo','Lunes'].map(l=>({label:l, style:this.pill(st.weekStart===l,'flex:1;text-align:center;padding:10px 0;font-size:14px;'), onTap:()=>this.setWeekStart(l)}));
+
+    // family
+    const members=[
+      {name:'María', email:'maria@correo.com', initial:'M', avatarBg:'#ffdcd5', avatarColor:'#c2432e', admin:true},
+      {name: isAdmin?'Javier':'Javier (tú)', email:'javi@correo.com', initial:'J', avatarBg:'#d8f0e2', avatarColor:'#2e9e6b', admin:false},
+      {name:'Abuela Ana', email:'ana@correo.com', initial:'A', avatarBg:'#ffe9c9', avatarColor:'#c78a1e', admin:false}
+    ];
+
+    const navItems=[
+      {label:'Semana', glyph:'▦', color: st.screen==='home'?'#e2432c':'#a1988b', onTap:()=>this.goHome()},
+      {label:'Platos', glyph:'◎', color: st.screen==='dishes'?'#e2432c':'#a1988b', onTap:()=>this.goDishes()},
+      {label:'Familia', glyph:'⌂', color: st.screen==='family'?'#e2432c':'#a1988b', onTap:()=>this.goFamily()}
+    ];
+
+    return {
+      // theme
+      bodyBg: greenScreen?'#2e9e6b':'#fff8ec',
+      statusColor: greenScreen?'#ffffff':'#26211c',
+      // screen flags
+      sLogin:st.screen==='login', sMagic:st.screen==='magic', sConfirmed:st.screen==='confirmed',
+      sOnb1:st.screen==='onb1', sOnb2:st.screen==='onb2', sOnb2m:st.screen==='onb2m', sOnb3:st.screen==='onb3', sOnbDone:st.screen==='onbDone',
+      sHome:st.screen==='home', sDishes:st.screen==='dishes', sFamily:st.screen==='family',
+      navVisible:nav, navItems,
+      isAdmin, isMember:!isAdmin,
+      roleAdminStyle: 'cursor:pointer;font-size:13px;font-weight:800;border-radius:999px;padding:6px 14px;'+(isAdmin?'background:#26211c;color:#fff8ec;':'color:#8a8378;'),
+      roleMemberStyle: 'cursor:pointer;font-size:13px;font-weight:800;border-radius:999px;padding:6px 14px;'+(!isAdmin?'background:#26211c;color:#fff8ec;':'color:#8a8378;'),
+      // handlers
+      setAdmin:()=>this.setAdmin(), setMember:()=>this.setMember(), reset:()=>this.reset(),
+      email:st.email, onEmail:(e)=>this.onEmail(e),
+      sendMagic:()=>this.sendMagic(), openLink:()=>this.openLink(), goOnb1:()=>this.goOnb1(),
+      house:st.house, onHouse:(e)=>this.onHouse(e),
+      weekStartOpts, goOnb2:()=>this.goOnb2(), goOnb2m:()=>this.goOnb2m(),
+      pickReco:()=>this.pickReco(), finishOnb:()=>this.finishOnb(), finishOnbManual:()=>this.finishOnbManual(),
+      onbItems, onbCount:st.onbSel.length, onbBtnStyle,
+      ruleItems, finishRules:()=>this.finishRules(),
+      goHome:()=>this.goHome(), goFamily:()=>this.goFamily(),
+      // home
+      weekLabel: wk===0?'18 – 24 julio':'25 – 31 julio',
+      weekBadge: wk===0?'SEMANA ACTUAL':'PRÓXIMA SEMANA',
+      prevWeek:()=>this.prevWeek(), nextWeek:()=>this.nextWeek(),
+      notEdit: !st.editMode, editMode: st.editMode,
+      days, editDays, startEdit:()=>this.startEdit(), endEdit:()=>this.endEdit(),
+      // dishes
+      dishesTitle: isAdmin?'Vuestros platos':'Los platos de la casa',
+      dishCount: st.catalog.length, dishItems, dishFilterOpts,
+      dishQuery:st.dishQuery, onDishQuery:(e)=>this.onDishQuery(e),
+      openAddCatalog:()=>this.openAddCatalog(), suggestDish:()=>this.suggestDish(),
+      // family
+      familySub: isAdmin?'3 miembros · administras tú':'3 miembros · administra María',
+      editingHouse:st.editingHouse, notEditingHouse:!st.editingHouse,
+      editHouse:()=>this.editHouse(), saveHouse:()=>this.saveHouse(),
+      share:()=>this.share(), joinCode:()=>this.joinCode(),
+      members, logout:()=>this.logout(),
+      cycleWeekStart:()=>this.cycleWeekStart(),
+      weekStartLabel: isAdmin? (st.weekStart+' ›') : st.weekStart,
+      weekStartColor: isAdmin?'#e2432c':'#a1988b',
+      weekStartCursor: isAdmin?'pointer':'default',
+      // swap
+      swapOpen: !!st.swap, closeSwap:()=>this.closeSwap(),
+      swapTitle, swapCurrent, swapResults, swapFilterOpts,
+      swapQuery:st.swapQuery, onSwapQuery:(e)=>this.onSwapQuery(e),
+      openAddNew:()=>this.openAddNew(),
+      // add
+      addOpen: !!st.add,
+      addTitle: addMode==='edit'?'Editar plato':'Plato nuevo',
+      showSaveChoice: addMode==='slot',
+      addName: f.name, onAddName:(e)=>this.onAddName(e),
+      saveOpts, tipoOpts, frecOpts, momentoOpts, ingrOpts,
+      addSubmitLabel, submitAdd:()=>this.submitAdd(), closeAdd:()=>this.closeAdd(),
+      showDelete: addMode==='edit',
+      askDelete:()=>this.askDelete(),
+      confirmDeleteOpen: !!st.confirmDelete,
+      deleteName: st.confirmDelete? st.confirmDelete.name : '',
+      confirmDelete:()=>this.doDelete(), cancelDelete:()=>this.cancelDelete(), stopProp:(e)=>this.stopProp(e),
+      // toast
+      toastOpen: !!st.toast, toast: st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>
